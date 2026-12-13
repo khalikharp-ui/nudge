@@ -1,17 +1,56 @@
-# nudge
+# Nudge
 
-A new Flutter project.
+A little push toward productivity.
 
-## Getting Started
+## Project Overview
 
-This project is a starting point for a Flutter application.
+Nudge is a simple daily task management application developed using Flutter and Dart. The application helps users organize tasks, assign priorities, and track their completion progress.
 
-A few resources to get you started if this is your first Flutter project:
+## Features
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Add and delete tasks.
+- Mark tasks as completed.
+- Assign low, medium, and high priorities.
+- Track task completion with an animated progress bar.
+- Switch between light and dark mode.
+- Navigate using a navigation drawer.
+- Interactive scrolling interface.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Technologies Used
+
+- Dart
+- Flutter
+- Material Design 3
+- Visual Studio Code
+- GitHub
+
+## UI Design Techniques
+
+- Custom typography
+- Gradient backgrounds
+- Card shadows
+- Animated widgets
+- Dynamic theming
+- CustomScrollView
+- SliverAppBar
+- SliverList
+
+## Running the Application
+
+1. Download or clone the repository.
+2. Open the project in Visual Studio Code.
+3. Run `flutter pub get`.
+4. Start an emulator.
+5. Run `flutter run`.
+
+## Limitations
+
+Tasks are stored temporarily and reset when the application restarts.
+
+## Developer
+
+Khalik Harp
+
+## Purpose
+
+This application was developed as a final course project to demonstrate Dart programming, Flutter widgets, styling, media integration, and advanced UI design techniques.
