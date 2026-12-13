@@ -85,81 +85,88 @@ class _HomeScreenState extends State<HomeScreen> {
     return tasks.isEmpty ? 0.0 : completedTasks / tasks.length;
   }
 
-  // Opens the add task window
-  Future<void> addTask() async {
-    final controller = TextEditingController();
-    double priority = 1;
+  
+    // Opens the add task window
+    Future<void> addTask() async {
+      String taskName = '';
+      double priority = 1;
 
-    final newTask = await showDialog<Task>(
-      context: context,
-      builder: (context) {
-        return StatefulBuilder(
-          builder: (context, updateDialog) {
-            return AlertDialog(
-              title: const Text('New Task'),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  TextField(
-                    controller: controller,
-                    decoration: const InputDecoration(
-                      labelText: 'Task name',
-                      border: OutlineInputBorder(),
+      final newTask = await showDialog<Task>(
+        context: context,
+        builder: (context) {
+          return StatefulBuilder(
+            builder: (context, updateDialog) {
+              return AlertDialog(
+                title: const Text('New Task'),
+                content: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // Task name input
+                    TextField(
+                      onChanged: (value) {
+                        taskName = value;
+                      },
+                      decoration: const InputDecoration(
+                        labelText: 'Task name',
+                        border: OutlineInputBorder(),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 20),
 
-                  // Priority slider
-                  Text('Priority: ${priority.toInt()}'),
-                  Slider(
-                    value: priority,
-                    min: 1,
-                    max: 3,
-                    divisions: 2,
-                    label: priority.toInt().toString(),
-                    onChanged: (value) {
-                      updateDialog(() {
-                        priority = value;
-                      });
+                    const SizedBox(height: 20),
+
+                    // Priority slider
+                    Text('Priority: ${priority.toInt()}'),
+
+                    Slider(
+                      value: priority,
+                      min: 1,
+                      max: 3,
+                      divisions: 2,
+                      onChanged: (value) {
+                        updateDialog(() {
+                          priority = value;
+                        });
+                      },
+                    ),
+
+                    const Text('1 = Low, 2 = Medium, 3 = High'),
+                  ],
+                ),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: const Text('Cancel'),
+                  ),
+
+                  FilledButton(
+                    onPressed: () {
+                      if (taskName.trim().isNotEmpty) {
+                        Navigator.pop(
+                          context,
+                          Task(
+                            title: taskName.trim(),
+                            priority: priority.toInt(),
+                          ),
+                        );
+                      }
                     },
+                    child: const Text('Add Task'),
                   ),
-                  const Text('1 = Low, 2 = Medium, 3 = High'),
                 ],
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(context),
-                  child: const Text('Cancel'),
-                ),
-                FilledButton(
-                  onPressed: () {
-                    if (controller.text.trim().isNotEmpty) {
-                      Navigator.pop(
-                        context,
-                        Task(
-                          title: controller.text.trim(),
-                          priority: priority.toInt(),
-                        ),
-                      );
-                    }
-                  },
-                  child: const Text('Add Task'),
-                ),
-              ],
-            );
-          },
-        );
-      },
-    );
+              );
+            },
+          );
+        },
+      );
 
-    controller.dispose();
-
-    if (newTask != null && mounted) {
-      setState(() {
-        tasks.add(newTask);
-      });
+      // Adds the new task to the list
+      if (newTask != null && mounted) {
+        setState(() {
+          tasks.add(newTask);
+        });
+      }
     }
-  }
+
 
   // Deletes a task
   void deleteTask(int index) {
